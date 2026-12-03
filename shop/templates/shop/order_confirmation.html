@@ -1,0 +1,50 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}Order {{ order.number }} — Atelier{% endblock %}
+{% block body_class %}checkout-page{% endblock %}
+
+{% block content %}
+  <div class="progress" aria-hidden="true"><span style="--progress: 100%"></span></div>
+
+  <section class="checkout confirmation">
+    <header class="checkout__head">
+      <p class="eyebrow">03 — Confirmation</p>
+      <h1 class="checkout__title">Thank<br>you.</h1>
+      <p class="checkout__lede">
+        Order <strong>{{ order.number }}</strong> is recorded. A confirmation is on its way to
+        {{ order.email }}. We will write again when it leaves the workshop.
+      </p>
+    </header>
+
+    <div class="checkout__body">
+      <div class="confirmation__grid">
+        <div>
+          <p class="eyebrow">Objects</p>
+          <ul class="summary__list">
+            {% for item in order.items.all %}
+              <li>
+                <span class="summary__name">{{ item.name }} <em>× {{ item.quantity }}</em></span>
+                <span>{{ item.line_total_display }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="summary__line"><span>Subtotal</span><span>{{ order.subtotal_display }}</span></div>
+          <div class="summary__line"><span>Shipping</span><span>{{ order.shipping_display }}</span></div>
+          <div class="summary__line summary__line--total"><span>Total</span><span>{{ order.total_display }}</span></div>
+        </div>
+        <div>
+          <p class="eyebrow">Delivering to</p>
+          <p class="confirmation__address">
+            {{ order.full_name }}<br>
+            {{ order.address }}<br>
+            {{ order.city }}<br>
+            {{ order.country }}
+          </p>
+        </div>
+      </div>
+
+      <a class="link-arrow confirmation__link" href="{% url 'shop:collection' %}">Return to the collection</a>
+    </div>
+  </section>
+{% endblock %}

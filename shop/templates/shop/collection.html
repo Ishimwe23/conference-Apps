@@ -1,0 +1,48 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}{% if active_category %}{{ active_category.name }}{% else %}The Collection{% endif %} — Atelier{% endblock %}
+
+{% block content %}
+  <header class="page-head">
+    <p class="eyebrow reveal">The collection</p>
+    <h1 class="page-title reveal">{% if active_category %}{{ active_category.name }}{% else %}Six objects,<br>made slowly{% endif %}</h1>
+    <p class="page-lede reveal">
+      {% if active_category %}
+        Every piece in {{ active_category.name|lower }}, photographed in the light it was made for.
+      {% else %}
+        The full edition, in the order it left the workshop. Each piece is made in small runs
+        and photographed as it is.
+      {% endif %}
+    </p>
+  </header>
+
+  <nav class="filters" aria-label="Filter by category">
+    <a class="filters__item{% if not active_category %} is-active{% endif %}" href="{% url 'shop:collection' %}">All</a>
+    {% for category in categories %}
+      <a class="filters__item{% if active_category and active_category.id == category.id %} is-active{% endif %}"
+         href="{% url 'shop:collection_category' category.slug %}">{{ category.name }}</a>
+    {% endfor %}
+  </nav>
+
+  <section class="gallery gallery--collection">
+    <div class="gallery__grid">
+      {% for product in products %}
+        <article class="card">
+          <a class="card__link" href="{% url 'shop:product_detail' product.slug %}">
+            <figure class="card__media">
+              <img src="{% static product.image %}" alt="{{ product.name }}" loading="lazy">
+            </figure>
+            <div class="card__meta">
+              <span class="card__cat">{{ product.category.name }}</span>
+              <h2 class="card__name">{{ product.name }}</h2>
+              <span class="card__price">{{ product.price_display }}</span>
+            </div>
+          </a>
+        </article>
+      {% empty %}
+        <p class="empty-note">Nothing in this category yet — the next firing is on its way.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

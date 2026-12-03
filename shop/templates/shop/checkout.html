@@ -1,0 +1,73 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}Checkout — Atelier{% endblock %}
+{% block body_class %}checkout-page{% endblock %}
+
+{% block content %}
+  <div class="progress" aria-hidden="true"><span style="--progress: 66%"></span></div>
+
+  <section class="checkout">
+    <header class="checkout__head">
+      <a class="checkout__back" href="{% url 'shop:collection' %}">← Back to the collection</a>
+      <p class="eyebrow">02 — Details</p>
+      <h1 class="checkout__title">A quiet<br>transaction.</h1>
+      <p class="checkout__lede">No account, no newsletter. Three fields of shipping and your objects are on their way.</p>
+    </header>
+
+    <div class="checkout__body">
+      <form class="checkout__form" method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <p class="form-error">{{ form.non_field_errors|join:" " }}</p>
+        {% endif %}
+
+        <div class="field">
+          <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+          {{ form.full_name }}
+          {% if form.full_name.errors %}<p class="form-error">{{ form.full_name.errors|join:" " }}</p>{% endif %}
+        </div>
+        <div class="field">
+          <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+          {{ form.email }}
+          {% if form.email.errors %}<p class="form-error">{{ form.email.errors|join:" " }}</p>{% endif %}
+        </div>
+        <div class="field">
+          <label for="{{ form.address.id_for_label }}">{{ form.address.label }}</label>
+          {{ form.address }}
+          {% if form.address.errors %}<p class="form-error">{{ form.address.errors|join:" " }}</p>{% endif %}
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="{{ form.city.id_for_label }}">{{ form.city.label }}</label>
+            {{ form.city }}
+            {% if form.city.errors %}<p class="form-error">{{ form.city.errors|join:" " }}</p>{% endif %}
+          </div>
+          <div class="field">
+            <label for="{{ form.country.id_for_label }}">{{ form.country.label }}</label>
+            {{ form.country }}
+            {% if form.country.errors %}<p class="form-error">{{ form.country.errors|join:" " }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="checkout__summary">
+          <p class="eyebrow">In your bag</p>
+          <ul class="summary__list">
+            {% for item in items %}
+              <li>
+                <span class="summary__name">{{ item.product.name }} <em>× {{ item.quantity }}</em></span>
+                <span>{{ item.line_total_display }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="summary__line"><span>Subtotal</span><span>{{ totals.subtotal_display }}</span></div>
+          <div class="summary__line"><span>Shipping</span><span>{{ totals.shipping_display }}</span></div>
+          <div class="summary__line summary__line--total"><span>Total</span><span>{{ totals.total_display }}</span></div>
+        </div>
+
+        <button class="button button--wide" type="submit">Place the order — {{ totals.total_display }}</button>
+        <p class="checkout__note">You will receive a confirmation at the email above. This is a demonstration store; no card is charged.</p>
+      </form>
+    </div>
+  </section>
+{% endblock %}

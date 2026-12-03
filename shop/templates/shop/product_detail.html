@@ -1,0 +1,90 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }} — Atelier{% endblock %}
+{% block description %}{{ product.tagline }}{% endblock %}
+
+{% block content %}
+  <article class="pdp">
+    <div class="pdp__media">
+      <figure class="pdp__frame">
+        <img src="{% static product.image %}" alt="{{ product.name }}" fetchpriority="high">
+      </figure>
+      {% if product.image_alt %}
+        <figure class="pdp__frame">
+          <img src="{% static product.image_alt %}" alt="{{ product.name }}, second view" loading="lazy">
+        </figure>
+      {% endif %}
+      <figure class="pdp__frame pdp__frame--macro">
+        <img src="{% static product.image %}" alt="Close detail of {{ product.name }}" loading="lazy">
+      </figure>
+    </div>
+
+    <aside class="pdp__panel">
+      <div class="pdp__panel-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'shop:collection' %}">Collection</a>
+          <span aria-hidden="true">/</span>
+          <a href="{% url 'shop:collection_category' product.category.slug %}">{{ product.category.name }}</a>
+        </nav>
+
+        <h1 class="pdp__title">{{ product.name }}</h1>
+        <p class="pdp__tagline">{{ product.tagline }}</p>
+        <p class="pdp__price">{{ product.price_display }}</p>
+        <p class="pdp__desc">{{ product.description }}</p>
+
+        <form class="pdp__form" method="post" action="{% url 'shop:add_to_bag' %}">
+          {% csrf_token %}
+          <input type="hidden" name="product_id" value="{{ product.id }}">
+          <input type="hidden" name="next" value="{{ request.path }}">
+
+          <div class="qty">
+            <span class="qty__label" id="qty-label">Quantity</span>
+            <div class="qty__controls">
+              <button type="button" class="qty__step" data-qty-step="-1" aria-label="Decrease quantity">−</button>
+              <input class="qty__input" id="qty" name="quantity" type="number" value="1" min="1" max="20" inputmode="numeric" aria-labelledby="qty-label">
+              <button type="button" class="qty__step" data-qty-step="1" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <button class="button button--wide" type="submit">
+            Add to bag — {{ product.price_display }}
+          </button>
+        </form>
+
+        <dl class="specs">
+          <div><dt>Material</dt><dd>{{ product.materials }}</dd></div>
+          <div><dt>Dimensions</dt><dd>{{ product.dimensions }}</dd></div>
+          <div><dt>Origin</dt><dd>{{ product.origin }}</dd></div>
+        </dl>
+
+        <p class="pdp__ship">Ships in 3–5 days · Complimentary delivery over $250</p>
+      </div>
+    </aside>
+  </article>
+
+  {% if related %}
+    <section class="related">
+      <header class="section-head">
+        <p class="eyebrow">Continue</p>
+        <h2>From the same shelf</h2>
+      </header>
+      <div class="related__grid">
+        {% for item in related %}
+          <article class="card">
+            <a class="card__link" href="{% url 'shop:product_detail' item.slug %}">
+              <figure class="card__media">
+                <img src="{% static item.image %}" alt="{{ item.name }}" loading="lazy">
+              </figure>
+              <div class="card__meta">
+                <span class="card__cat">{{ item.category.name }}</span>
+                <h3 class="card__name">{{ item.name }}</h3>
+                <span class="card__price">{{ item.price_display }}</span>
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}
