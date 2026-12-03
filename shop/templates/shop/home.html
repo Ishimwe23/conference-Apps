@@ -1,0 +1,89 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}Atelier — Objects for the quiet home{% endblock %}
+{% block body_class %}home{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero__bg">
+      <img src="{% static 'shop/img/hero.jpg' %}" alt="A sunlit room with a linen-covered table and a single ceramic vessel" fetchpriority="high">
+    </div>
+
+    <div class="hero__inner">
+      <p class="eyebrow reveal">Spring edition — 2026</p>
+      <h1 class="hero__title reveal">Atelier <em>No.&nbsp;04</em></h1>
+      <p class="hero__lede reveal">
+        A small collection of objects made slowly — stoneware, linen, brass and ash —
+        chosen for rooms that breathe.
+      </p>
+      <a class="link-arrow reveal" href="{% url 'shop:collection' %}">Enter the collection</a>
+    </div>
+
+    {% if hero_product %}
+      <a class="hero__object reveal" href="{% url 'shop:product_detail' hero_product.slug %}">
+        <img src="{% static hero_product.image %}" alt="{{ hero_product.name }}" fetchpriority="high">
+        <span class="hero__object-meta">{{ hero_product.name }} — {{ hero_product.price_display }}</span>
+      </a>
+    {% endif %}
+
+    <p class="hero__scroll" aria-hidden="true"><span></span>Scroll</p>
+  </section>
+
+  <section class="intro">
+    <p class="intro__text reveal">
+      We keep a small inventory. Each piece is finished by hand, photographed in natural
+      light, and wrapped in linen before it travels.
+    </p>
+    <dl class="intro__facts reveal">
+      <div><dt>Pieces in the edition</dt><dd>Six</dd></div>
+      <div><dt>Made by</dt><dd>Eleven hands</dd></div>
+      <div><dt>Dispatch</dt><dd>3–5 days</dd></div>
+    </dl>
+  </section>
+
+  <section class="gallery" id="collection">
+    <header class="section-head">
+      <p class="eyebrow reveal">01 — Curated</p>
+      <h2 class="reveal">Selected objects</h2>
+      <a class="link-arrow reveal" href="{% url 'shop:collection' %}">View all six</a>
+    </header>
+
+    <div class="gallery__grid">
+      {% for product in products %}
+        <article class="card">
+          <a class="card__link" href="{% url 'shop:product_detail' product.slug %}">
+            <figure class="card__media">
+              <img src="{% static product.image %}" alt="{{ product.name }}" loading="lazy">
+            </figure>
+            <div class="card__meta">
+              <span class="card__cat">{{ product.category.name }}</span>
+              <h3 class="card__name">{{ product.name }}</h3>
+              <span class="card__price">{{ product.price_display }}</span>
+            </div>
+          </a>
+        </article>
+      {% empty %}
+        <p class="empty-note">The collection is being photographed. Please return shortly.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="journal" id="journal">
+    <div class="journal__media reveal">
+      <img src="{% static 'shop/img/material.jpg' %}" alt="Close detail of stonewashed linen" loading="lazy">
+    </div>
+    <div class="journal__body">
+      <p class="eyebrow reveal">02 — The material</p>
+      <h2 class="reveal">Nothing added that the material did not ask for.</h2>
+      <p class="reveal">
+        We work with four materials only: clay, flax, brass and ash. No veneers, no
+        coatings, no finishes that hide the grain. What you touch is what the object is
+        made of — and it will only improve as it is used.
+      </p>
+      <a class="link-arrow reveal" href="{% url 'shop:collection' %}">Shop the collection</a>
+    </div>
+  </section>
+
+  <div class="ghost-word" data-parallax="0.12" aria-hidden="true">Atelier</div>
+{% endblock %}

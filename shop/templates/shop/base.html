@@ -1,0 +1,56 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Atelier — Objects for the quiet home{% endblock %}</title>
+  <meta name="description" content="{% block description %}A small collection of objects made slowly: stoneware, linen, brass and ash, chosen for rooms that breathe.{% endblock %}">
+  <link rel="preload" href="{% static 'shop/fonts/playfair-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'shop/fonts/inter-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'shop/css/shop.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}{% if bag_open %} bag-open{% endif %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="curtain" aria-hidden="true"></div>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__mark">Atelier</p>
+      <div class="footer__cols">
+        <div>
+          <p class="eyebrow">Visit</p>
+          <p>Kigali, Rwanda<br>By appointment only</p>
+        </div>
+        <div>
+          <p class="eyebrow">Write</p>
+          <p><a href="mailto:hello@atelier.example">hello@atelier.example</a><br>+250 000 000 000</p>
+        </div>
+        <div>
+          <p class="eyebrow">Elsewhere</p>
+          <p><a href="{% url 'shop:collection' %}">Collection</a><br><a href="{% url 'shop:home' %}#journal">Journal</a></p>
+        </div>
+      </div>
+      <p class="footer__fine">© 2026 Atelier. Every object photographed in natural light.</p>
+    </div>
+  </footer>
+
+  <nav class="island" aria-label="Primary">
+    <a class="island__mark" href="{% url 'shop:home' %}">Atelier</a>
+    <span class="island__rule" aria-hidden="true"></span>
+    <a class="island__link" href="{% url 'shop:collection' %}">Collection</a>
+    <a class="island__link" href="{% url 'shop:home' %}#journal">Journal</a>
+    <button class="island__bag" type="button" data-bag-open aria-haspopup="dialog" aria-controls="bag">
+      Bag <span class="island__count" data-bag-count>{{ bag_count }}</span>
+    </button>
+  </nav>
+
+  {% include "shop/_bag.html" %}
+
+  <script src="{% static 'shop/js/shop.js' %}" defer></script>
+</body>
+</html>
